@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&h=150&fit=crop&crop=face" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="ParamLite - A premium, highly responsive Instagram clone. Share photos, watch reels, send DMs, and browse feed stories." />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ParamLite • Photos, Reels, and DMs" />
+    <meta property="og:description" content="A premium, highly responsive Instagram clone. Share photos, watch reels, send DMs, and browse feed stories." />
+    <meta property="og:type" content="website" />
+    
+    <title>ParamLite • Photos, Reels, and DMs</title>
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Runtime Diagnostic Script for catching blank screen errors -->
+    <script>
+      window.addEventListener('error', function(event) {
+        var errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.background = '#ff4a4a';
+        errorDiv.style.color = '#fff';
+        errorDiv.style.padding = '20px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.fontSize = '14px';
+        errorDiv.style.whiteSpace = 'pre-wrap';
+        errorDiv.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+        errorDiv.innerText = 'ParamLite Debugger caught a Runtime Error:\n\n' + 
+          event.message + '\n\nSource: ' + event.filename + ':' + event.lineno + ':' + event.colno + 
+          '\n\nStack Trace:\n' + (event.error ? event.error.stack : 'N/A');
+        document.body.appendChild(errorDiv);
+      });
+
+      window.addEventListener('unhandledrejection', function(event) {
+        var errorDiv = document.createElement('div');
+        errorDiv.style.position = 'fixed';
+        errorDiv.style.top = '0';
+        errorDiv.style.left = '0';
+        errorDiv.style.width = '100%';
+        errorDiv.style.background = '#ffaa00';
+        errorDiv.style.color = '#000';
+        errorDiv.style.padding = '20px';
+        errorDiv.style.zIndex = '999999';
+        errorDiv.style.fontFamily = 'monospace';
+        errorDiv.style.fontSize = '14px';
+        errorDiv.style.whiteSpace = 'pre-wrap';
+        errorDiv.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+        errorDiv.innerText = 'ParamLite Debugger caught an Unhandled Promise Rejection:\n\n' + event.reason;
+        document.body.appendChild(errorDiv);
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
